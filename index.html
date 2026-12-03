@@ -108,7 +108,12 @@ h1{font:400 50px/1 var(--serif);letter-spacing:-.02em;margin:8px 0 0;text-wrap:b
 body.dragging,body.dragging *{cursor:grabbing!important;user-select:none!important}
 .nav-btn.drop-on{background:var(--lime)!important;color:var(--lime-ink)!important;box-shadow:0 0 0 1px #C3DD4E!important;transform:scale(1.04)}
 .nav-btn{transition:background 120ms,transform 180ms var(--ease)}
-#pinnedSec.drop-on{outline:2px dashed #A8C52A;outline-offset:8px;border-radius:20px;background:rgba(217,242,107,.14)}
+#pinnedSec.drop-on,#unpinZone.drop-on{outline:2px dashed #A8C52A;outline-offset:8px;border-radius:20px;background:rgba(217,242,107,.14)}
+.stack .note-card.drag-src{transform:var(--pos)!important}
+.stack .note-card.top{cursor:grab}
+#unpinZone{position:relative;border-radius:20px;transition:background 160ms}
+.unpin-hint{display:none;position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);font:500 12px var(--mono);color:var(--lime-ink);background:var(--lime);padding:6px 12px;border-radius:999px;white-space:nowrap;z-index:2}
+#unpinZone.drop-on .unpin-hint{display:block}
 .nc-img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px;margin:0 0 10px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .nc-title{font:700 26px/1.08 var(--hand);margin:0 0 6px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .nc-snip{font:500 19px/1.2 var(--hand);color:rgba(29,28,25,.62);margin:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;flex:1}
@@ -347,7 +352,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none!importa
       <label class="search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.8"/><path d="m10.6 10.6 3.2 3.2"/></svg><input id="q" type="search" placeholder="Search notes" autocomplete="off" aria-label="Search notes"><kbd>/</kbd></label>
     </header>
     <section id="pinnedSec"></section>
-    <section>
+    <section id="unpinZone"><span class="unpin-hint">Drop to unpin</span>
       <div class="sec-head">
         <div class="sec-label" id="allLabel">All notes</div>
         <div class="chips" id="sorts">
@@ -730,9 +735,9 @@ $('.main').addEventListener('keydown', e => {
 const drag = { el: null, active: false, justDropped: false, target: null, lastSwap: 0 };
 $('.main').addEventListener('pointerdown', e => {
   if (e.button !== 0 || drag.active) return;
-  const card = e.target.closest('.grid .note-card');
+  const card = e.target.closest('.grid .note-card, .stack .note-card.top');
   if (!card || e.target.closest('button,a')) return;
-  Object.assign(drag, { el: card, id: card.dataset.id, sx: e.clientX, sy: e.clientY, pid: e.pointerId, touch: e.pointerType !== 'mouse', moved: false, last: e });
+  Object.assign(drag, { el: card, id: card.dataset.id, sx: e.clientX, sy: e.clientY, pid: e.pointerId, touch: e.pointerType !== 'mouse', moved: false, last: e, fromStack: !!card.closest('.stack') });
   if (drag.touch) drag.holdT = setTimeout(() => drag.el && startDrag(drag.last), 300);
 });
 addEventListener('pointermove', e => {
@@ -756,7 +761,7 @@ function startDrag(e) {
   clearTimeout(drag.holdT);
   const r = el.getBoundingClientRect();
   drag.ox = e.clientX - r.left; drag.oy = e.clientY - r.top; drag.w = r.width; drag.h = r.height;
-  drag.rot = getComputedStyle(el).getPropertyValue('--rot').trim() || '0deg';
+  drag.rot = drag.fromStack ? '-1.5deg' : (getComputedStyle(el).getPropertyValue('--rot').trim() || '0deg');
   const g = el.cloneNode(true);
   g.classList.add('drag-ghost'); g.classList.remove('fresh');
   g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
@@ -775,9 +780,10 @@ function moveDrag(e) {
   drag.tilt += (Math.max(-14, Math.min(14, vx * 0.9)) - drag.tilt) * 0.25;   // swings with your movement
   drag.ghost.style.transform = `translate(${e.clientX - drag.ox}px,${e.clientY - drag.oy}px) rotate(${(3 + drag.tilt).toFixed(2)}deg)`;
   const under = document.elementFromPoint(e.clientX, e.clientY);
-  const tgt = under?.closest('.nav-btn[data-f="folder"],.nav-btn[data-f="pinned"],.nav-btn[data-f="all"],#pinnedSec:not(:empty)') || null;
+  // pinned notes can be dropped on the other notes to unpin them; other notes can be dropped on the stack to pin them
+  const tgt = under?.closest('.nav-btn[data-f="folder"],.nav-btn[data-f="all"]' + (drag.fromStack ? ',#unpinZone' : ',.nav-btn[data-f="pinned"],#pinnedSec:not(:empty)')) || null;
   setDropTarget(tgt);
-  if (!tgt) { const over = under?.closest('.grid .note-card'); if (over && over !== drag.el) reorderOver(over, e.clientX, e.clientY); }
+  if (!tgt && !drag.fromStack) { const over = under?.closest('.grid .note-card'); if (over && over !== drag.el) reorderOver(over, e.clientX, e.clientY); }
   if (e.clientY < 70) scrollBy(0, -14); else if (e.clientY > innerHeight - 70) scrollBy(0, 14);
 }
 function setDropTarget(t) {
@@ -820,7 +826,9 @@ function endDrag(cancel) {
     g.style.opacity = '0';
     setTimeout(() => g.remove(), 320);
     const f = t.dataset?.f;
-    if (t.id === 'pinnedSec' || f === 'pinned') {
+    if (t.id === 'unpinZone') {
+      if (n.pinned) { n.pinned = false; touch(n, true); toast('Unpinned', () => { n.pinned = true; touch(n, true); renderAll(); }); }
+    } else if (t.id === 'pinnedSec' || f === 'pinned') {
       if (!n.pinned) { n.pinned = true; touch(n, true); toast('Pinned to the top', () => { n.pinned = false; touch(n, true); renderAll(); }); }
     } else if (f === 'folder' || f === 'all') {
       const to = f === 'folder' ? t.dataset.v : '', prev = n.folder;
