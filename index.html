@@ -226,6 +226,36 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none!importa
 .ed ul.checklist li[data-checked="true"]{color:var(--muted);text-decoration:line-through;text-decoration-color:#C9C4B8}
 .ed ul.checklist li[data-checked="true"]::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 4.8 8.5 9.5 3.5' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--ink)}
 .ed a{color:#4E6A08;text-decoration:underline;text-underline-offset:3px}
+/* smart links: site icon + page title, preview card on hover */
+.ed a.smart{display:inline;text-decoration:none;background:#F2F0EA;border:1px solid var(--line);border-radius:7px;padding:1px 7px 1px 5px;color:var(--ink);font-size:.94em;white-space:normal;transition:background 120ms,border-color 120ms}
+.ed a.smart:hover{background:#EEF7C8;border-color:#C3DD4E}
+.ed a.smart .ic{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:#E2DFD7 center/cover no-repeat}
+.ed a.smart.loading{color:var(--muted)}
+.link-card{position:fixed;z-index:46;width:300px;background:var(--surface);border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 22px 44px -18px rgba(40,30,0,.45);animation:popIn 160ms var(--ease)}
+.link-card .lc-img{display:block;width:100%;aspect-ratio:1.91/1;object-fit:cover;background:#F1EFE9}
+.link-card .lc-body{padding:11px 13px 12px}
+.link-card .lc-site{display:flex;align-items:center;gap:7px;font:500 11px var(--mono);color:var(--muted);text-transform:lowercase}
+.link-card .lc-site img{width:14px;height:14px;border-radius:3px}
+.link-card .lc-title{font-weight:600;font-size:14px;line-height:1.35;margin:5px 0 3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.link-card .lc-desc{font-size:12.5px;line-height:1.45;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.link-card .lc-acts{display:flex;gap:6px;margin-top:10px}
+.link-card .lc-acts a,.link-card .lc-acts button{height:28px;padding:0 11px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:12px;color:var(--ink);display:inline-flex;align-items:center;text-decoration:none}
+.link-card .lc-acts a{background:var(--ink);border-color:var(--ink);color:#fff}
+.link-card .lc-ph{display:grid;place-items:center;aspect-ratio:1.91/1;background:linear-gradient(135deg,#F3F1EB,#E9F3C2);font:600 30px var(--hand);color:var(--lime-ink)}
+/* smart suggestions row */
+.smart{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;padding:8px 10px;border-radius:14px;background:#F6F8EC;border:1px dashed #D5E59A;animation:fade 220ms var(--ease)}
+.smart-lbl{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7A8C34;margin-right:4px;display:inline-flex;align-items:center;gap:5px}
+.sg{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 4px 0 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:12.5px;color:var(--ink2);cursor:pointer;transition:background 120ms,border-color 120ms,transform 120ms var(--ease);max-width:100%}
+.sg:hover{border-color:#C3DD4E;background:#FBFDF2;color:var(--ink)}
+.sg:active{transform:scale(.97)}
+.sg b{font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}
+.sg .k{font:11px var(--mono);color:var(--muted)}
+.sg .x{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:13px}
+.sg .x:hover{background:var(--hover);color:var(--ink)}
+.sg.ctx{background:transparent;border-style:dashed}
+.tb-text{width:auto;padding:0 10px;gap:6px;display:inline-flex;font:500 12.5px var(--sans)}
+.tb-text svg{flex:none}
+.ai-menu .mi small{display:block;color:var(--muted);font-size:11.5px}
 .ed img{display:block;max-width:100%;height:auto;border-radius:12px;margin:.8em 0;box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .ed hr{border:0;border-top:1.5px dashed var(--line);margin:1.6em 0}
 .ed code{font:14px var(--mono);background:#EFEDE6;padding:1px 5px;border-radius:5px}
@@ -233,6 +263,27 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none!importa
 @keyframes fade{from{opacity:0}}
 @keyframes sheetIn{from{opacity:0;transform:translateY(14px) scale(.985)}}
 
+
+/* image tools + trash */
+.ed img{cursor:grab;-webkit-user-drag:none;user-select:none;transition:opacity 160ms}
+.ed img.img-src{opacity:.25;outline:2px dashed rgba(29,28,25,.25);outline-offset:3px}
+.img-tools{position:fixed;z-index:47;display:flex;gap:5px;padding:5px;background:rgba(29,28,25,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:12px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);animation:popIn 140ms var(--ease)}
+.img-tools button{height:30px;padding:0 11px;border:0;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:12.5px;font-weight:500;display:inline-flex;gap:6px;align-items:center;transition:background 120ms,transform 120ms var(--ease)}
+.img-tools button:hover{background:rgba(255,255,255,.24)}
+.img-tools button:active{transform:scale(.95)}
+.img-tools .del:hover{background:var(--danger)}
+.img-ghost{position:fixed;left:0;top:0;z-index:72;pointer-events:none;object-fit:cover;border-radius:12px;box-shadow:0 30px 50px -16px rgba(0,0,0,.5);transition:scale 200ms cubic-bezier(.23,1,.32,1),opacity 200ms;will-change:transform}
+.trash{position:fixed;left:calc(26px + env(safe-area-inset-left,0px));bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:71;width:66px;height:66px;border-radius:50%;background:var(--surface);color:var(--ink2);display:grid;place-items:center;
+  box-shadow:0 0 0 1px var(--line),0 16px 34px -12px rgba(40,30,0,.45);transform:translateY(140px);transition:transform 300ms cubic-bezier(.34,1.4,.64,1),background 160ms,color 160ms,scale 220ms cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.trash.show{transform:none}
+.trash.hot{background:var(--danger);color:#fff;scale:1.2}
+.trash .lid{transform-box:fill-box;transform-origin:20% 100%;transition:transform 200ms var(--ease)}
+.trash.hot .lid{transform:rotate(-24deg) translateY(-1px)}
+.trash.gulp{animation:gulp 420ms var(--ease)}
+@keyframes gulp{30%{scale:.86}65%{scale:1.1}}
+.trash-tip{position:absolute;left:calc(100% + 10px);white-space:nowrap;font:500 12px var(--mono);background:var(--ink);color:#fff;padding:6px 10px;border-radius:8px;opacity:0;transform:translateX(-6px);transition:opacity 160ms,transform 160ms}
+.trash.show .trash-tip{opacity:1;transform:none}
+.trash.hot .trash-tip{background:var(--danger)}
 /* ---------- floating menus ---------- */
 .menu,.slash,.link-pop{position:fixed;z-index:45;background:var(--surface);border-radius:14px;padding:6px;box-shadow:0 0 0 1px var(--line),0 18px 40px -16px rgba(40,30,0,.38);animation:popIn 160ms var(--ease)}
 .menu{min-width:210px}
@@ -389,6 +440,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none!importa
         <span id="edTags" style="display:contents"></span>
         <input class="tag-in" id="edTagIn" placeholder="+ tag" aria-label="Add a tag" autocomplete="off">
       </div>
+      <div class="smart" id="smart" hidden aria-live="polite"></div>
       <div class="toolbar" id="toolbar" role="toolbar" aria-label="Formatting"></div>
       <div class="ed" id="ed" contenteditable="true" spellcheck="true" data-placeholder="Start writing, or type / for headings, lists, checklists and images" aria-label="Note text"></div>
     </div>
@@ -451,6 +503,7 @@ function cleanNode(node) {
       const n = a.name.toLowerCase(), v = a.value.trim();
       let keep = false;
       if (c.tagName === 'A' && n === 'href') keep = /^(https?:|mailto:)/i.test(v);
+      if (c.tagName === 'A' && n === 'class') keep = v === 'smart';
       if (c.tagName === 'IMG' && n === 'src') keep = /^(data:image\/(png|jpe?g|gif|webp);base64,|https:)/i.test(v);
       if (c.tagName === 'IMG' && n === 'alt') keep = true;
       if (c.tagName === 'LI' && n === 'data-checked') keep = v === 'true' || v === 'false';
@@ -966,10 +1019,11 @@ function openNote(id, focusTitle) {
   (focusTitle || !n.title ? edTitle : ed).focus({ preventScroll: true });
   if (!focusTitle && n.title) placeCaretEnd(ed);
   requestAnimationFrame(fitTitle);
+  hydrateLinks(); smart.dismissed.clear(); analyseSoon(0);
 }
 function closeNote() {
   const n = get(ui.open);
-  ui.open = null; closeSlash(); $('#linkPop').hidden = true; menu.hidden = true;
+  ui.open = null; closeSlash(); $('#linkPop').hidden = true; menu.hidden = true; hideCard(); hideImgTools(); $('#smart').hidden = true;
   $('#sheetWrap').hidden = true; document.body.style.overflow = '';
   if (n && isEmpty(n)) { removeNote(n, true); return; }
   renderAll();
@@ -983,8 +1037,8 @@ function onEdit() {
   clearTimeout(edSaveT);
   setSaveState('typing');
   edSaveT = setTimeout(() => {
-    n.html = ed.innerHTML; n.text = (ed.innerText || '').replace(/\s+/g, ' ').trim();
-    touch(n); setSaveState(); renderSoon();
+    n.html = serializeEd(); n.text = (ed.innerText || '').replace(/\s+/g, ' ').trim();
+    touch(n); setSaveState(); renderSoon(); analyseSoon();
   }, 350);
 }
 function setSaveState(s) {
@@ -994,7 +1048,7 @@ function setSaveState(s) {
   if (acct.status === 'offline') { el.textContent = 'Offline · saved here'; el.className = 'save-state'; return; }
   el.textContent = 'Synced'; el.className = 'save-state saved';
 }
-edTitle.addEventListener('input', () => { const n = get(ui.open); if (!n) return; n.title = edTitle.value.replace(/\n/g, ' '); fitTitle(); touch(n); setSaveState(); renderSoon(); });
+edTitle.addEventListener('input', () => { const n = get(ui.open); if (!n) return; n.title = edTitle.value.replace(/\n/g, ' '); fitTitle(); touch(n); setSaveState(); renderSoon(); analyseSoon(); });
 edTitle.addEventListener('keydown', e => {
   if (e.key === 'Enter' || (e.key === 'ArrowDown' && edTitle.selectionStart === edTitle.value.length)) {
     e.preventDefault();
@@ -1292,7 +1346,11 @@ ed.addEventListener('paste', e => {
   const html = cd.getData('text/html');
   e.preventDefault();
   if (html) document.execCommand('insertHTML', false, sanitize(html));
-  else document.execCommand('insertText', false, cd.getData('text/plain'));
+  else {
+    const plain = cd.getData('text/plain'), u = plain.trim();
+    if (/^(https?:\/\/|www\.)\S+$/i.test(u)) { insertSmartLink(u); return; }   // a pasted link becomes a smart link
+    document.execCommand('insertText', false, plain);
+  }
   onEdit();
 });
 let dropHint;
@@ -1310,6 +1368,427 @@ $('#sheetScroll').addEventListener('drop', e => {
   if (pos && ed.contains(pos.startContainer)) savedRange = pos; else savedRange = null;
   insertImages(e.dataTransfer.files);
 });
+
+/* ================= SMART LINKS =================
+   A link you type or paste becomes a chip: site icon + the page's title. Hover (or tap) it for a
+   preview card with the page's thumbnail. Titles/images come from /api/preview (our Vercel function). */
+const PREV_KEY = 'notes.previews';
+let previews = (() => { try { return JSON.parse(localStorage.getItem(PREV_KEY)) || {}; } catch (e) { return {}; } })();
+function savePreviews() {
+  try {
+    const keys = Object.keys(previews);
+    if (keys.length > 300) keys.sort((a, b) => previews[a].at - previews[b].at).slice(0, keys.length - 300).forEach(k => delete previews[k]);
+    localStorage.setItem(PREV_KEY, JSON.stringify(previews));
+  } catch (e) {}
+}
+const inflight = new Map();
+const normUrl = u => /^https?:\/\//i.test(u) ? u : 'https://' + u;
+const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
+function getPreview(url) {
+  const p = previews[url];
+  if (p && Date.now() - p.at < 7 * 864e5) return Promise.resolve(p);
+  if (inflight.has(url)) return inflight.get(url);
+  const pr = fetch('/api/preview?url=' + encodeURIComponent(url)).then(r => r.json())
+    .then(j => { const v = { ...j, at: Date.now() }; if (!j.partial) { previews[url] = v; savePreviews(); } return v; })
+    .catch(() => ({ url, title: hostOf(url), site: hostOf(url), host: hostOf(url), partial: true }))
+    .finally(() => inflight.delete(url));
+  inflight.set(url, pr); return pr;
+}
+// "Figma: The collaborative canvas | Figma" -> "Figma: The collaborative canvas"
+function cleanTitle(t, site) {
+  let s = (t || '').trim();
+  const parts = s.split(/\s+[|·–—]\s+|\s+-\s+/);
+  if (parts.length > 1 && site && parts.at(-1).toLowerCase().includes(site.toLowerCase().split(/\s/)[0])) s = parts.slice(0, -1).join(' – ');
+  return s.length > 70 ? s.slice(0, 68).trimEnd() + '…' : s;
+}
+function iconFor(a, p) {
+  let ic = a.querySelector('.ic');
+  if (!ic) { ic = document.createElement('span'); ic.className = 'ic'; ic.setAttribute('contenteditable', 'false'); a.prepend(ic); }
+  if (p && p.icon) ic.style.backgroundImage = `url("${p.icon.replace(/["\\\n]/g, encodeURIComponent)}")`;
+}
+function setLinkText(a, text) { [...a.childNodes].forEach(c => { if (!(c.nodeType === 1 && c.classList.contains('ic'))) c.remove(); }); a.append(text); }
+const linkLabel = a => [...a.childNodes].filter(c => !(c.nodeType === 1 && c.classList.contains('ic'))).map(c => c.textContent).join('').trim();
+function upgradeLink(a) {
+  const host = hostOf(a.href);
+  a.className = 'smart'; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  iconFor(a, previews[a.href]); a.classList.add('loading');
+  getPreview(a.href).then(p => {
+    if (!a.isConnected) return;
+    a.classList.remove('loading');
+    if (linkLabel(a) === host) setLinkText(a, cleanTitle(p.title, p.site) || host);   // don't overwrite text you've edited
+    iconFor(a, p); onEdit();
+  });
+}
+function insertSmartLink(raw) {
+  const url = normUrl(raw);
+  document.execCommand('insertHTML', false, `<a href="${esc(url)}" data-new="1">${esc(hostOf(url))}</a>&nbsp;`);
+  const a = ed.querySelector('a[data-new]'); if (!a) return;
+  a.removeAttribute('data-new'); upgradeLink(a); onEdit();
+}
+// typing a link then space/Enter turns it into a smart link
+const LINK_RE = /(?:^|[\s (])((?:https?:\/\/|www\.)[^\s <>"]+|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|org|net|io|co|dev|app|ai|ng|uk|me|so|design|xyz|edu|gov|tv|gg|ly)(?:\/[^\s <>"]*)?)$/i;
+function linkifyBeforeCaret(skip) {
+  const s = getSelection(); if (!s.rangeCount || !s.isCollapsed) return;
+  const node = s.anchorNode, caret = s.anchorOffset;
+  if (!node || node.nodeType !== 3 || !ed.contains(node) || node.parentElement.closest('a,code')) return;
+  const before = node.data.slice(0, Math.max(0, caret - skip));
+  const m = LINK_RE.exec(before); if (!m) return;
+  const raw = m[1].replace(/[.,!?;:)\]'"]+$/, '');
+  if (raw.length < 4) return;
+  const start = before.length - m[1].length, end = start + raw.length;
+  const r = document.createRange(); r.setStart(node, start); r.setEnd(node, end);
+  const a = document.createElement('a'); a.href = normUrl(raw); a.textContent = hostOf(a.href);
+  r.deleteContents(); r.insertNode(a);
+  const rr = document.createRange();
+  if (skip && a.nextSibling && a.nextSibling.nodeType === 3) rr.setStart(a.nextSibling, Math.min(a.nextSibling.length, caret - end)); else rr.setStartAfter(a);
+  rr.collapse(true); s.removeAllRanges(); s.addRange(rr);
+  upgradeLink(a);
+}
+ed.addEventListener('input', e => { if (e.inputType === 'insertText' && /[\s ]$/.test(e.data || '')) linkifyBeforeCaret(1); });
+ed.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !(slashState && !slash.hidden)) linkifyBeforeCaret(0); });
+function hydrateLinks() {
+  ed.querySelectorAll('a.smart').forEach(a => {
+    iconFor(a, previews[a.href]);
+    if (!previews[a.href]) getPreview(a.href).then(p => { if (a.isConnected) iconFor(a, p); });
+  });
+}
+// what gets saved: no icons, no loading states, no temporary attributes
+function serializeEd() {
+  const c = ed.cloneNode(true);
+  c.querySelectorAll('.ic').forEach(x => x.remove());
+  c.querySelectorAll('a.smart').forEach(a => { a.className = 'smart'; });
+  c.querySelectorAll('[data-new],img.img-src').forEach(x => { x.removeAttribute('data-new'); x.classList.remove('img-src'); if (!x.className) x.removeAttribute('class'); });
+  return c.innerHTML;
+}
+
+/* ---------- hover preview card ---------- */
+const lcard = document.createElement('div'); lcard.className = 'link-card'; lcard.hidden = true; document.body.appendChild(lcard);
+let lcHoverT, lcHideT, lcFor = null;
+function hideCard() { lcard.hidden = true; lcFor = null; clearTimeout(lcHoverT); }
+function placeCard(a) {
+  const r = a.getBoundingClientRect(), h = lcard.offsetHeight;
+  lcard.style.left = Math.max(12, Math.min(r.left, innerWidth - 312)) + 'px';
+  let top = r.bottom + 8; if (top + h > innerHeight - 12) top = Math.max(12, r.top - h - 8);
+  lcard.style.top = top + 'px';
+}
+function renderCard(p, a) {
+  const letter = esc(((p.site || p.host || '?')[0] || '?').toUpperCase());
+  lcard.innerHTML = `${p.image ? `<img class="lc-img" src="${esc(p.image)}" alt="" referrerpolicy="no-referrer">` : `<div class="lc-ph">${letter}</div>`}
+    <div class="lc-body"><div class="lc-site">${p.icon ? `<img src="${esc(p.icon)}" alt="" referrerpolicy="no-referrer">` : ''}${esc(p.host || hostOf(a.href))}</div>
+    <div class="lc-title">${esc(p.loading ? 'Loading preview…' : (p.title || p.host))}</div>${p.description ? `<div class="lc-desc">${esc(p.description)}</div>` : ''}
+    <div class="lc-acts"><a href="${esc(a.href)}" target="_blank" rel="noopener noreferrer">Open ↗</a><button data-lc="copy">Copy link</button><button data-lc="unlink">Remove link</button></div></div>`;
+  lcard.hidden = false;
+  lcard.querySelector('.lc-img')?.addEventListener('error', e => { e.target.outerHTML = `<div class="lc-ph">${letter}</div>`; placeCard(a); });
+  lcard.querySelectorAll('.lc-site img').forEach(i => i.addEventListener('error', () => i.remove()));
+  placeCard(a);
+}
+async function showCard(a) {
+  lcFor = a;
+  renderCard(previews[a.href] || { url: a.href, host: hostOf(a.href), site: hostOf(a.href), loading: true }, a);
+  if (!previews[a.href]) { const p = await getPreview(a.href); if (lcFor === a && !lcard.hidden) renderCard(p, a); }
+}
+ed.addEventListener('mouseover', e => { const a = e.target.closest('a[href]'); if (!a || imgDrag.active) return; clearTimeout(lcHideT); clearTimeout(lcHoverT); lcHoverT = setTimeout(() => showCard(a), 380); });
+ed.addEventListener('mouseout', e => { if (!e.target.closest('a[href]')) return; clearTimeout(lcHoverT); lcHideT = setTimeout(hideCard, 260); });
+ed.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (a && !(e.ctrlKey || e.metaKey)) showCard(a); });
+lcard.addEventListener('mouseenter', () => clearTimeout(lcHideT));
+lcard.addEventListener('mouseleave', () => { lcHideT = setTimeout(hideCard, 200); });
+lcard.addEventListener('click', async e => {
+  const b = e.target.closest('[data-lc]'), a = lcFor; if (!b || !a) return;
+  if (b.dataset.lc === 'copy') { try { await navigator.clipboard.writeText(a.href); toast('Link copied'); } catch (err) { toast('Couldn’t copy. Long-press the Open button instead.'); } }
+  if (b.dataset.lc === 'unlink') { const t = document.createTextNode(linkLabel(a)); a.replaceWith(t); hideCard(); onEdit(); toast('Link removed'); }
+});
+
+/* ================= TIDY: free writing clean-up ================= */
+const TYPOS = Object.fromEntries(('teh:the hte:the adn:and taht:that waht:what thsi:this tehre:there wiht:with yuo:you recieve:receive recieved:received seperate:separate definately:definitely ' +
+  'occured:occurred untill:until wich:which thier:their alot:a lot becuase:because beleive:believe calender:calendar collegue:colleague comming:coming enviroment:environment finaly:finally ' +
+  'foward:forward goverment:government grammer:grammar happend:happened immediatly:immediately independant:independent knowlege:knowledge lenght:length neccessary:necessary occassion:occasion ' +
+  'persue:pursue prefered:preferred publically:publicly realy:really recomend:recommend refered:referred relevent:relevant succesful:successful suprise:surprise tommorow:tomorrow ' +
+  'tomorow:tomorrow truely:truly wierd:weird writting:writing adress:address accomodate:accommodate acheive:achieve apparantly:apparently begining:beginning buisness:business commited:committed ' +
+  'completly:completely differnt:different dissapoint:disappoint excercise:exercise familar:familiar freind:friend greatful:grateful dont:don’t cant:can’t wont:won’t isnt:isn’t doesnt:doesn’t ' +
+  'didnt:didn’t wasnt:wasn’t werent:weren’t havent:haven’t hasnt:hasn’t couldnt:couldn’t shouldnt:shouldn’t wouldnt:wouldn’t arent:aren’t thats:that’s whats:what’s im:I’m ive:I’ve youre:you’re theyre:they’re')
+  .split(' ').map(p => p.split(':')));
+function tidyText(s, stats) {
+  let t = s.replace(/[ \t]{2,}/g, ' ')
+    .replace(/[A-Za-z]+/g, w => { const r = TYPOS[w.toLowerCase()]; if (!r) return w; stats.n++; return w[0] === w[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r; })
+    .replace(/(^|[\s(“"])i(?=[\s’',!?;:)]|$)/g, '$1I')
+    .replace(/([,;!?])(?=[A-Za-z])/g, '$1 ')
+    .replace(/[ \t]+([,.!?;:])(?=\s|$)/g, '$1');
+  if (t !== s) stats.n++;
+  return t;
+}
+function capitaliseBlock(block, stats) {
+  let start = true;
+  const w = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = w.nextNode())) {
+    if (n.parentElement.closest('a,code')) { if (n.data.trim()) start = false; continue; }
+    let out = '', changed = false;
+    for (let i = 0; i < n.data.length; i++) {
+      const ch = n.data[i];
+      if (start && /\p{L}/u.test(ch)) { const up = ch.toUpperCase(); if (up !== ch) { changed = true; } out += up; start = false; continue; }
+      if (/[.!?]/.test(ch)) { const nx = n.data[i + 1]; if (nx === undefined || /\s/.test(nx)) start = true; }
+      else if (!/[\s“"'(‘]/.test(ch)) start = false;
+      out += ch;
+    }
+    if (changed) { n.data = out; stats.n++; }
+  }
+}
+function tidy() {
+  const snap = serializeEd(), stats = { n: 0 };
+  // 1. lines typed as "- item", "* item", "1. item", "[] item" become real lists
+  let list = null, kind = null;
+  for (const b of [...ed.children]) {
+    const m = b.tagName === 'P' ? /^\s*(\[ ?\]|\[x\]|[-*•]|\d+[.)])\s+/i.exec(b.textContent) : null;
+    if (!m) { list = null; kind = null; continue; }
+    const k = m[1].startsWith('[') ? 'check' : /\d/.test(m[1]) ? 'ol' : 'ul';
+    deleteLeading(b, m[0].length);
+    if (k !== kind) { list = document.createElement(k === 'ol' ? 'OL' : 'UL'); if (k === 'check') list.className = 'checklist'; b.before(list); kind = k; }
+    const li = document.createElement('LI');
+    if (k === 'check') li.setAttribute('data-checked', /x/i.test(m[1]) ? 'true' : 'false');
+    while (b.firstChild) li.appendChild(b.firstChild);
+    list.appendChild(li); b.remove(); stats.n++;
+  }
+  // 2. drop doubled-up empty lines and repeated lines
+  let prev = null;
+  for (const b of [...ed.children]) {
+    const empty = !b.textContent.trim() && !b.querySelector('img,hr') && b.tagName !== 'HR';
+    if (empty && (!prev || prev.empty)) { b.remove(); stats.n++; continue; }
+    const key = b.tagName + '|' + b.textContent.trim();
+    if (!empty && prev && prev.key === key && b.tagName !== 'UL' && b.tagName !== 'OL') { b.remove(); stats.n++; continue; }
+    prev = { empty, key };
+  }
+  while (ed.lastElementChild && !ed.lastElementChild.textContent.trim() && !ed.lastElementChild.querySelector('img,hr') && ed.lastElementChild.tagName !== 'HR' && ed.children.length > 1) { ed.lastElementChild.remove(); stats.n++; }
+  // 3. typos, spacing, "i" -> "I", capitals at the start of sentences
+  ed.querySelectorAll('p,li,h1,h2,h3,blockquote').forEach(b => {
+    if (b.querySelector('p,li')) return;
+    const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) if (!n.parentElement.closest('a,code')) { const t = tidyText(n.data, stats); if (t !== n.data) n.data = t; }
+    capitaliseBlock(b, stats);
+    // 4. full stop at the end of a real sentence
+    if (b.tagName === 'P') {
+      const txt = b.textContent.trim();
+      if (txt.split(/\s+/).length >= 4 && /[\p{L}\p{N})]$/u.test(txt) && !(b.lastElementChild && b.lastElementChild.tagName === 'A' && b.lastChild === b.lastElementChild)) {
+        const tw = document.createTreeWalker(b, NodeFilter.SHOW_TEXT); let last = null, x; while ((x = tw.nextNode())) if (x.data.trim()) last = x;
+        if (last && !last.parentElement.closest('a,code')) { last.data = last.data.replace(/\s*$/, '.'); stats.n++; }
+      }
+    }
+  });
+  if (!ed.firstChild) ed.innerHTML = '<p><br></p>';
+  hydrateLinks(); onEdit();
+  if (serializeEd() === snap) return toast('Already tidy. Nothing to fix.');
+  toast(`Tidied up · ${stats.n} fix${stats.n === 1 ? '' : 'es'}`, () => { ed.innerHTML = sanitize(snap); hydrateLinks(); onEdit(); });
+}
+$('#toolbar').insertAdjacentHTML('beforeend', `<span class="tb-sep"></span><button class="tb tb-text" data-x="tidy" title="Fix typos, spacing, capitals and lists" aria-label="Tidy up writing"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.4 3.4l2 2M10.6 10.6l2 2M12.6 3.4l-2 2M5.4 10.6l-2 2"/></svg>Tidy</button>`);
+$('#toolbar').addEventListener('click', e => { if (e.target.closest('[data-x="tidy"]')) tidy(); });
+
+/* ================= SUGGESTIONS: filing + context ================= */
+const smart = { dismissed: new Set(), t: 0, items: [] };
+const STOP = new Set(('the and or but if then so to of in on at by for with from as is are was were be been being it its this that these those me my we our you your he she they them their his her ' +
+  'not no yes do does did done have has had will would can could should just also very really get got go going make made into out up down over about than too more most some any all each every ' +
+  'one two new note notes like want need thing things there here what when where which who why how lot much many well still even back only now been after before because while').split(' '));
+const wordsOf = t => (String(t).toLowerCase().match(/[\p{L}][\p{L}'’-]{2,}/gu) || []).map(w => w.replace(/['’]s$/, '')).filter(w => !STOP.has(w));
+const SEED = {
+  work: 'meeting meetings client clients invoice invoices deadline project projects brief report presentation deck team manager email call proposal budget launch review design feedback sprint contract agenda stakeholder quarter office hire interview payroll strategy roadmap campaign brand pitch'.split(' '),
+  personal: 'grocery groceries gym birthday mum mom dad family friend friends dinner recipe holiday trip doctor dentist church workout shopping rent home movie book vacation wedding kids market errands bills savings plantain bread'.split(' '),
+};
+function folderSeed(f) { const l = f.toLowerCase(); if (/work|job|office|business|client|career/.test(l)) return SEED.work; if (/personal|home|life|family|private|^me$/.test(l)) return SEED.personal; return []; }
+const noteWords = x => new Set(wordsOf(x.title + ' ' + (x.text || '')));
+function suggestFolder(n, ws) {
+  if (!db.folders.length || ws.size < 3) return null;
+  const scores = {};
+  for (const f of db.folders) {
+    const notes = db.notes.filter(x => x.folder === f && x.id !== n.id), cnt = {};
+    notes.forEach(x => noteWords(x).forEach(w => cnt[w] = (cnt[w] || 0) + 1));
+    let s = 0;
+    ws.forEach(w => { if (cnt[w]) s += cnt[w] / (notes.length + 1); });     // learned from how you've filed before
+    const seed = folderSeed(f); ws.forEach(w => { if (seed.includes(w)) s += 0.8; });
+    if (ws.has(f.toLowerCase())) s += 1;
+    scores[f] = s;
+  }
+  const best = Object.entries(scores).sort((a, b) => b[1] - a[1])[0];
+  if (!best || best[1] < 0.8 || best[0] === n.folder) return null;
+  if (n.folder && (scores[n.folder] || 0) * 1.5 >= best[1]) return null;
+  return best[0];
+}
+function suggestTags(n, ws) {
+  const byTag = {};
+  db.notes.forEach(x => { if (x.id !== n.id) x.tags.forEach(t => (byTag[t] ||= []).push(x)); });
+  const out = [];
+  for (const [t, notes] of Object.entries(byTag)) {
+    if (n.tags.includes(t)) continue;
+    let s = t.split('-').every(p => ws.has(p)) ? 2 : 0;
+    if (!s) {
+      const cnt = {}; notes.forEach(x => noteWords(x).forEach(w => cnt[w] = (cnt[w] || 0) + 1));
+      const strong = Object.keys(cnt).filter(w => cnt[w] >= Math.max(2, Math.ceil(notes.length * 0.6)));
+      s = strong.filter(w => ws.has(w)).length >= 2 ? 1 : 0;
+    }
+    if (s) out.push([t, s]);
+  }
+  return out.sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
+}
+function suggestTitle(n) {
+  if (n.title.trim()) return null;
+  const body = (ed.innerText || '').trim(); if (body.length < 25) return null;
+  const first = body.split('\n').map(s => s.trim()).find(Boolean) || '';
+  let t = first.split(/(?<=[.!?])\s/)[0].replace(/[.!?:;,]+$/, '');
+  const w = t.split(/\s+/); if (w.length > 8) t = w.slice(0, 7).join(' ') + '…';
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : null;
+}
+function relatedNotes(n, ws) {
+  if (ws.size < 4) return [];
+  const others = db.notes.filter(x => x.id !== n.id), df = {};
+  const sets = new Map(others.map(x => [x.id, noteWords(x)]));
+  sets.forEach(s => s.forEach(w => df[w] = (df[w] || 0) + 1));
+  const N = others.length + 1;
+  return others.map(x => {
+    let s = 0; const xs = sets.get(x.id);
+    ws.forEach(w => { if (xs.has(w)) s += Math.log(N / (df[w] || 1)); });
+    x.tags.forEach(t => { if (n.tags.includes(t)) s += 1.5; });
+    return [x, s];
+  }).filter(([, s]) => s >= 2.2).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([x]) => x);
+}
+function analyseSoon(delay = 900) { clearTimeout(smart.t); smart.t = setTimeout(analyse, delay); }
+function analyse() {
+  const n = get(ui.open), box = $('#smart');
+  if (!n) { box.hidden = true; return; }
+  const ws = new Set(wordsOf(n.title + ' ' + (ed.innerText || '')));
+  const items = [];
+  const f = suggestFolder(n, ws);
+  if (f) items.push({ key: 'f:' + f, html: `<span class="k">Folder</span><b>${esc(f)}</b>`, run: () => { n.folder = f; touch(n); paintEditorMeta(n); toast(`Filed in ${f}`); } });
+  for (const t of suggestTags(n, ws)) items.push({ key: 't:' + t, html: `<span class="k">Tag</span><b>#${esc(t)}</b>`, run: () => { if (!n.tags.includes(t)) { n.tags.push(t); touch(n); paintEditorMeta(n); } } });
+  const ti = suggestTitle(n);
+  if (ti) items.push({ key: 'ti', html: `<span class="k">Title</span><b>${esc(ti)}</b>`, run: () => { n.title = ti; edTitle.value = ti; fitTitle(); touch(n); } });
+  const open = ed.querySelectorAll('ul.checklist li[data-checked="false"]').length;
+  if (open) items.push({ key: 'o', ctx: true, keep: true, html: `<span class="k">☐</span><b>${open} still to do</b>`, run: () => ed.querySelector('ul.checklist li[data-checked="false"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' }) });
+  for (const r of relatedNotes(n, ws)) items.push({ key: 'r:' + r.id, ctx: true, keep: true, html: `<span class="k">Related</span><b>${esc(titleOf(r))}</b>`, run: () => openNote(r.id) });
+  smart.items = items.filter(i => !smart.dismissed.has(n.id + '|' + i.key));
+  if (!smart.items.length) { box.hidden = true; box.innerHTML = ''; return; }
+  box.innerHTML = `<span class="smart-lbl">✦ Suggestions</span>` + smart.items.map((i, k) =>
+    `<span class="sg${i.ctx ? ' ctx' : ''}" role="button" tabindex="0" data-sg="${k}">${i.html}${i.keep ? '' : `<span class="x" data-sgx="${k}" role="button" aria-label="Dismiss" title="Dismiss">×</span>`}</span>`).join('');
+  box.hidden = false;
+}
+function runSuggestion(target) {
+  const n = get(ui.open); if (!n) return;
+  const x = target.closest('[data-sgx]');
+  if (x) { smart.dismissed.add(n.id + '|' + smart.items[+x.dataset.sgx].key); return analyse(); }
+  const s = target.closest('[data-sg]'); if (!s) return;
+  const i = smart.items[+s.dataset.sg];
+  i.run(); if (!i.keep) smart.dismissed.add(n.id + '|' + i.key);
+  analyse();
+}
+$('#smart').addEventListener('click', e => runSuggestion(e.target));
+$('#smart').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); runSuggestion(e.target); } });
+
+/* ================= IMAGES: replace, delete, drag to the trash ================= */
+const imgTools = document.createElement('div'); imgTools.className = 'img-tools'; imgTools.hidden = true;
+imgTools.innerHTML = `<button data-it="replace"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5.5A5.5 5.5 0 0 0 3.2 4.2M2.5 2v2.8h2.8M2.5 10.5a5.5 5.5 0 0 0 10.3 1.3M13.5 14v-2.8h-2.8"/></svg>Replace</button><button data-it="delete" class="del"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5h11M6 4.5V3h4v1.5M4 4.5l.7 9h6.6l.7-9"/></svg>Delete</button>`;
+document.body.appendChild(imgTools);
+const trash = document.createElement('div'); trash.className = 'trash'; trash.setAttribute('aria-hidden', 'true');
+trash.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g class="lid"><path d="M3.5 6.5h17"/><path d="M9 6.5V4.5h6v2"/></g><path d="M5.5 6.5l1 13.5h11l1-13.5"/><path d="M10 10.5v6M14 10.5v6"/></svg><span class="trash-tip">Drop to delete</span>`;
+document.body.appendChild(trash);
+const imgFile2 = document.createElement('input'); imgFile2.type = 'file'; imgFile2.accept = 'image/*'; imgFile2.hidden = true; document.body.appendChild(imgFile2);
+let imgFor = null, imgHideT, replaceTarget = null;
+function showImgTools(img) {
+  imgFor = img; imgTools.hidden = false;
+  const r = img.getBoundingClientRect();
+  imgTools.style.left = Math.max(8, Math.min(r.right, innerWidth - 8) - imgTools.offsetWidth - 10) + 'px';
+  imgTools.style.top = Math.max(8, r.top + 10) + 'px';
+}
+function hideImgTools() { imgTools.hidden = true; imgFor = null; }
+ed.addEventListener('mouseover', e => { const img = e.target.closest('img'); if (img && !imgDrag.active) { clearTimeout(imgHideT); showImgTools(img); } });
+ed.addEventListener('mouseout', e => { if (e.target.closest('img')) imgHideT = setTimeout(hideImgTools, 260); });
+ed.addEventListener('click', e => { const img = e.target.closest('img'); if (img) showImgTools(img); });
+imgTools.addEventListener('mouseenter', () => clearTimeout(imgHideT));
+imgTools.addEventListener('mouseleave', () => { imgHideT = setTimeout(hideImgTools, 200); });
+$('#sheetScroll').addEventListener('scroll', () => { hideImgTools(); hideCard(); }, { passive: true });
+imgTools.addEventListener('click', e => {
+  const b = e.target.closest('[data-it]'); if (!b || !imgFor) return;
+  if (b.dataset.it === 'replace') { replaceTarget = imgFor; imgFile2.click(); }
+  else deleteImg(imgFor);
+});
+imgFile2.addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; const img = replaceTarget; replaceTarget = null;
+  if (!f || !img || !img.isConnected) return;
+  try {
+    const url = await shrink(f), old = img.getAttribute('src');
+    img.src = url; onEdit(); hideImgTools();
+    toast('Image replaced', () => { img.src = old; onEdit(); });
+  } catch (err) { toast('Couldn’t read that image. Try a JPG or PNG.'); }
+});
+function deleteImg(img) {
+  const snap = serializeEd(), p = img.parentElement;
+  img.remove();
+  if (p && p !== ed && !p.textContent.trim() && !p.querySelector('img,hr')) p.remove();
+  if (!ed.firstChild) ed.innerHTML = '<p><br></p>';
+  hideImgTools(); onEdit();
+  toast('Image deleted', () => { ed.innerHTML = sanitize(snap); hydrateLinks(); onEdit(); });
+}
+// drag an image: it lifts and follows you, a trash bin rises bottom-left; drop on it to delete
+const imgDrag = { active: false, armed: false };
+ed.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+ed.addEventListener('pointerdown', e => {
+  const img = e.target.closest('img'); if (!img || e.button !== 0) return;
+  e.preventDefault();
+  Object.assign(imgDrag, { img, sx: e.clientX, sy: e.clientY, pid: e.pointerId, touch: e.pointerType !== 'mouse', active: false, armed: true, last: e });
+  if (imgDrag.touch) imgDrag.holdT = setTimeout(() => imgDrag.armed && startImgDrag(imgDrag.last), 320);
+});
+addEventListener('pointermove', e => {
+  if (!imgDrag.armed || e.pointerId !== imgDrag.pid) return;
+  imgDrag.last = e;
+  if (!imgDrag.active) {
+    const d = Math.hypot(e.clientX - imgDrag.sx, e.clientY - imgDrag.sy);
+    if (imgDrag.touch) { if (d > 10) { clearTimeout(imgDrag.holdT); imgDrag.armed = false; } return; }
+    if (d < 6) return;
+    startImgDrag(e);
+  }
+  moveImgDrag(e);
+});
+addEventListener('pointerup', e => { if (imgDrag.armed && e.pointerId === imgDrag.pid) endImgDrag(false); });
+addEventListener('pointercancel', e => { if (imgDrag.armed) endImgDrag(true); });
+addEventListener('touchmove', e => { if (imgDrag.active) e.preventDefault(); }, { passive: false });
+function startImgDrag(e) {
+  clearTimeout(imgDrag.holdT);
+  const img = imgDrag.img; hideImgTools(); hideCard();
+  const r = img.getBoundingClientRect(), w = Math.min(r.width, 240), h = w * r.height / r.width;
+  const g = document.createElement('img'); g.src = img.src; g.className = 'img-ghost'; g.alt = '';
+  g.style.width = w + 'px'; g.style.height = h + 'px';
+  document.body.appendChild(g);
+  Object.assign(imgDrag, { active: true, ghost: g, w, h, tilt: 0, lx: e.clientX, hot: false });
+  img.classList.add('img-src'); trash.classList.add('show'); document.body.classList.add('dragging');
+  if (imgDrag.touch && navigator.vibrate) navigator.vibrate(12);
+  moveImgDrag(e);
+}
+function moveImgDrag(e) {
+  const vx = e.clientX - imgDrag.lx; imgDrag.lx = e.clientX;
+  imgDrag.tilt += (Math.max(-12, Math.min(12, vx * 0.9)) - imgDrag.tilt) * 0.25;
+  const tr = trash.getBoundingClientRect();
+  const hot = Math.hypot(e.clientX - (tr.left + tr.width / 2), e.clientY - (tr.top + tr.height / 2)) < 80;
+  imgDrag.hot = hot; trash.classList.toggle('hot', hot);
+  imgDrag.ghost.style.transform = `translate(${e.clientX - imgDrag.w / 2}px,${e.clientY - imgDrag.h / 2}px) rotate(${(3 + imgDrag.tilt).toFixed(1)}deg)`;
+  imgDrag.ghost.style.scale = hot ? '.35' : '1';
+}
+function endImgDrag(cancel) {
+  clearTimeout(imgDrag.holdT);
+  const { img, ghost, active, hot } = imgDrag;
+  imgDrag.armed = false; if (!active) return;
+  imgDrag.active = false; document.body.classList.remove('dragging');
+  if (!cancel && hot) {
+    const tr = trash.getBoundingClientRect();
+    ghost.style.transition = 'transform 240ms cubic-bezier(.23,1,.32,1), scale 240ms cubic-bezier(.23,1,.32,1), opacity 220ms';
+    ghost.style.transform = `translate(${tr.left + tr.width / 2 - imgDrag.w / 2}px,${tr.top + tr.height / 2 - imgDrag.h / 2}px) rotate(-14deg)`;
+    ghost.style.scale = '.04'; ghost.style.opacity = '0';
+    setTimeout(() => ghost.remove(), 260);
+    img.classList.remove('img-src'); deleteImg(img);
+    trash.classList.add('gulp'); setTimeout(() => trash.classList.remove('show', 'hot', 'gulp'), 460);
+  } else {
+    const r = img.getBoundingClientRect();
+    ghost.style.transition = 'transform 260ms cubic-bezier(.23,1,.32,1), scale 260ms cubic-bezier(.23,1,.32,1)';
+    ghost.style.transform = `translate(${r.left + r.width / 2 - imgDrag.w / 2}px,${r.top + r.height / 2 - imgDrag.h / 2}px) rotate(0deg)`;
+    ghost.style.scale = String(r.width / imgDrag.w);
+    setTimeout(() => { ghost.remove(); img.classList.remove('img-src'); }, 260);
+    trash.classList.remove('show', 'hot');
+  }
+}
 
 /* ================= TOAST ================= */
 let toastT;
